@@ -6,6 +6,11 @@ public class BlackjackGame extends Game {
     }
 
     @Override
+    // Prepare and shuffle deck
+    // deal initial cards
+    // player turn
+    // dealer turn
+    // determine results
     public void play() {
         declareWinner();
     }

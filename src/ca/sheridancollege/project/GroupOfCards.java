@@ -23,6 +23,7 @@ public class GroupOfCards
     
     public GroupOfCards(int givenSize)
     {
+        cards = new ArrayList<Card>();
         size = givenSize;
     }
     
