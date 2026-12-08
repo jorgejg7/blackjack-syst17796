@@ -46,18 +46,18 @@ public class Dealer extends Player {
      */
     @Override
     public void play() {
-        System.out.println("Dealer reveals: " + hand + " (Total: " + hand.getValue() + ")");
+        System.out.println("Dealer reveals: " + hand + " (Total: " + hand.getTotal() + ")");
 
-        while (hand.getValue() < STAND_VALUE) {
-            BlackjackCard card = deck.dealCard();
+        while (hand.getTotal() < STAND_VALUE) {
+            PlayingCard card = deck.drawCard();
             hand.addCard(card);
-            System.out.println("Dealer draws " + card + " (Total: " + hand.getValue() + ")");
+            System.out.println("Dealer draws " + card + " (Total: " + hand.getTotal() + ")");
         }
 
         if (hand.isBust()) {
             System.out.println("Dealer busts!");
         } else {
-            System.out.println("Dealer stands on " + hand.getValue() + ".");
+            System.out.println("Dealer stands on " + hand.getTotal() + ".");
         }
     }
 }

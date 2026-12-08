@@ -94,8 +94,8 @@ public class BlackjackGame extends Game {
         System.out.println("\n--- Results ---");
         for (BlackjackPlayer player : blackjackPlayers) {
             String result = BlackjackRules.getResult(player.getHand(), dealer.getHand());
-            System.out.println(player.getPlayerID() + " (" + player.getHand().getValue() + ") vs Dealer ("
-                    + dealer.getHand().getValue() + "): " + result);
+            System.out.println(player.getPlayerID() + " (" + player.getHand().getTotal() + ") vs Dealer ("
+                    + dealer.getHand().getTotal() + "): " + result);
         }
     }
 
@@ -115,9 +115,9 @@ public class BlackjackGame extends Game {
     private void dealStartingCards() {
         for (int round = 0; round < 2; round++) {
             for (BlackjackPlayer player : blackjackPlayers) {
-                player.getHand().addCard(deck.dealCard());
+                player.getHand().addCard(deck.drawCard());
             }
-            dealer.getHand().addCard(deck.dealCard());
+            dealer.getHand().addCard(deck.drawCard());
         }
     }
 
