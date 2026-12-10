@@ -2,7 +2,7 @@ package ca.sheridancollege.project;
 
 public class Hand extends GroupOfCards {
     public Hand() {
-        super(52)
+        super(52);
     }
 
     public int getTotal() {
