@@ -19,6 +19,10 @@ public class Hand extends GroupOfCards {
         super(52);
     };
 
+    public void addCard(PlayingCard card) {
+        showCards().add(card);
+    } 
+
     public int getTotal() {
         int total = 0;
         int aces = 0;
