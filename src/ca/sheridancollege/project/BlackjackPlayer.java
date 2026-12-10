@@ -46,17 +46,17 @@ public class BlackjackPlayer extends Player {
         while (!hand.isBust()) {
             showHand();
 
-            if (hand.getValue() == 21) {
+            if (hand.getTotal() == 21) {
                 System.out.println(getPlayerID() + " has 21 and stands.");
                 return;
             }
 
             if (!wantsToHit()) {
-                System.out.println(getPlayerID() + " stands on " + hand.getValue() + ".");
+                System.out.println(getPlayerID() + " stands on " + hand.getTotal() + ".");
                 return;
             }
 
-            BlackjackCard card = deck.dealCard();
+            PlayingCard card = deck.drawCard();
             hand.addCard(card);
             System.out.println(getPlayerID() + " draws " + card + ".");
         }
@@ -89,6 +89,6 @@ public class BlackjackPlayer extends Player {
      * Prints the player's cards and total.
      */
     public void showHand() {
-        System.out.println(getPlayerID() + "'s hand: " + hand + " (Total: " + hand.getValue() + ")");
+        System.out.println(getPlayerID() + "'s hand: " + hand + " (Total: " + hand.getTotal() + ")");
     }
 }

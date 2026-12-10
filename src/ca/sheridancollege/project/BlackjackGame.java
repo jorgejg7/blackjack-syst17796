@@ -1,6 +1,6 @@
 /**
  * SYST 17796 Project - Blackjack
- * Modified by Roshan Roby, December 2026
+ * Modified by Roshan Roby and Sano Pasi Ngango, December 2026
  */
 package ca.sheridancollege.project;
 
@@ -9,13 +9,20 @@ import java.util.Scanner;
 
 /**
  * Runs a game of Blackjack: registers players, deals, runs each turn and shows results.
+ * After each round the players can play again, start a new game or quit.
  *
  * @author Roshan Roby
+ * @author Sano Pasi Ngango (replay, new game, quit, and tie/bust results)
  */
 public class BlackjackGame extends Game {
 
     private static final int MIN_PLAYERS = 1;
     private static final int MAX_PLAYERS = 4;
+
+    // choices in the menu shown after each round
+    private static final String PLAY_AGAIN = "p";
+    private static final String NEW_GAME = "n";
+    private static final String QUIT = "q";
 
     private final Deck deck;
     private final Dealer dealer;
@@ -36,13 +43,27 @@ public class BlackjackGame extends Game {
     }
 
     /**
-     * Registers the players, then plays a round.
-     * (Replay / quit loop goes around playRound().)
+     * Registers the players, then plays rounds until they choose to quit.
      */
     @Override
     public void play() {
         registerPlayers();
-        playRound();
+
+        boolean playing = true;
+        while (playing) {
+            playRound();
+            collectCards();
+
+            String choice = askNextAction();
+            if (choice.equals(NEW_GAME)) {
+                startNewGame();
+            } else if (choice.equals(QUIT)) {
+                playing = false;
+            }
+            // PLAY_AGAIN needs no extra step: the loop repeats with the same players
+        }
+
+        System.out.println("\nThanks for playing Blackjack. Goodbye!");
     }
 
     /**
@@ -87,15 +108,22 @@ public class BlackjackGame extends Game {
     }
 
     /**
-     * Shows each player's result against the dealer.
+     * Shows each player's result against the dealer and the reason for it.
+     * The dealer's total is left out for a player who busted, because that
+     * player loses no matter what the dealer has.
      */
     @Override
     public void declareWinner() {
         System.out.println("\n--- Results ---");
         for (BlackjackPlayer player : blackjackPlayers) {
             String result = BlackjackRules.getResult(player.getHand(), dealer.getHand());
-            System.out.println(player.getPlayerID() + " (" + player.getHand().getValue() + ") vs Dealer ("
-                    + dealer.getHand().getValue() + "): " + result);
+            String reason = BlackjackRules.getReason(player.getHand(), dealer.getHand());
+
+            String scores = player.getPlayerID() + " (" + player.getHand().getTotal() + ")";
+            if (!player.getHand().isBust()) {
+                scores += " vs Dealer (" + dealer.getHand().getTotal() + ")";
+            }
+            System.out.println(scores + ": " + result + " - " + reason);
         }
     }
 
@@ -110,14 +138,58 @@ public class BlackjackGame extends Game {
     }
 
     /**
+     * Puts every used card back in the deck, then empties the hands, so the
+     * next round starts with all 52 cards.
+     */
+    private void collectCards() {
+        for (BlackjackPlayer player : blackjackPlayers) {
+            deck.showCards().addAll(player.getHand().showCards());
+        }
+        deck.showCards().addAll(dealer.getHand().showCards());
+        clearHands();
+    }
+
+    /**
+     * Removes the current players and registers new ones.
+     */
+    private void startNewGame() {
+        System.out.println("\nStarting a new game!");
+        blackjackPlayers.clear();
+        registerPlayers();
+    }
+
+    /**
+     * Asks what to do after a round until a valid choice is entered.
+     *
+     * @return PLAY_AGAIN, NEW_GAME or QUIT
+     */
+    private String askNextAction() {
+        while (true) {
+            System.out.print("\n(P)lay again, (N)ew game or (Q)uit? ");
+            String choice = input.nextLine().trim().toLowerCase();
+
+            if (choice.equals(PLAY_AGAIN) || choice.equals("play again")) {
+                return PLAY_AGAIN;
+            }
+            if (choice.equals(NEW_GAME) || choice.equals("new game")) {
+                return NEW_GAME;
+            }
+            if (choice.equals(QUIT) || choice.equals("quit")) {
+                return QUIT;
+            }
+            System.out.println("Invalid choice. Please enter P, N or Q.");
+        }
+    }
+
+    /**
      * Deals two cards to each player and the dealer, one at a time.
      */
     private void dealStartingCards() {
         for (int round = 0; round < 2; round++) {
             for (BlackjackPlayer player : blackjackPlayers) {
-                player.getHand().addCard(deck.dealCard());
+                player.getHand().addCard(deck.drawCard());
             }
-            dealer.getHand().addCard(deck.dealCard());
+            dealer.getHand().addCard(deck.drawCard());
         }
     }
 
