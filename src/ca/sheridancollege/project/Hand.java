@@ -17,7 +17,7 @@ public class Hand extends GroupOfCards {
      */
     public Hand() {
         super(52)
-    }
+    };
 
     public int getTotal() {
         int total = 0;
@@ -36,28 +36,28 @@ public class Hand extends GroupOfCards {
             aces--;
         }
         return total;
-    }
+    };
 
     /**
      * @return true if the total is over 21
      */
     public boolean isBust() {
         return getTotal() > BLACKJACK;
-    }
+    };
 
     /**
      * @return true if the hand is exactly two cards totalling 21
      */
     public boolean isBlackjack() {
         return showCards().size() == 2 && getTotal() == BLACKJACK;
-    }
+    };
 
     /**
      * Empties the hand for a new round.
      */
     public void clear() {
         showCards().clear();
-    }
+    };
 
     /**
      * @return the cards as text, for example "[King of Hearts, 7 of Clubs]"
@@ -65,5 +65,5 @@ public class Hand extends GroupOfCards {
     @Override
     public String toString() {
         return showCards().toString();
-    }
+    };
 }
